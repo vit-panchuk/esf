@@ -415,3 +415,182 @@ mandatory gate. If writing it up publicly, lead with the three
 distinctive claims (epistemic tagging + agent operationalization + the
 credit/debt forcing functions) and cite the lineage for the rest — the
 lineage makes the framework more credible, not less.
+
+---
+
+# Summary of lineage and trade-offs
+
+Almost none of the individual parts here are novel — each has a
+battle-tested parent (ADR, ATAM/CBAM, FMEA, pre-mortem, Wardley Mapping,
+Lean Startup, RAID, Minto Pyramid). That is a strength, not a weakness:
+the framework stands on proven methods rather than inventing unproven
+ones. Its three distinctive contributions are (1) **claim-provenance
+tagging** (`[observed]`/`[web]`/`[user]`/`[inferred]`/`[assumed]`),
+imported from intelligence-analysis tradecraft rather than software
+methodology; (2) the **Operating Contract** — those methods compiled
+into forcing functions an AI agent can execute, aimed squarely at LLM
+failure modes: evidence gate vs. fabrication, red-team vs. sycophancy,
+rank-then-cut vs. false completeness; and (3) the **credit/debt forcing
+functions** — engineering credit confirmed only by named reuse, event
+risk routed apart from recurring drag (Debt Ledger), and the
+double-loop retrospective (Phase 7, Loop 2) as a mandatory gate. That
+third layer stands on the Toyota/Deming continuous-improvement
+tradition — kaizen and hansei (Imai; Liker), PDSA (Shewhart/Deming),
+Toyota Kata (Rother), double-loop learning (Argyris & Schön) — and the
+technical-credit line (Berenbach; Whelan/Goulet). Its nearest
+contemporary sibling is Every's "compound engineering" (Klaassen,
+2025), which compounds the AI-agent dev loop; this framework compounds
+strategy decisions across delivery cycles. A fourth contribution
+(v0.4) is **dual-addressability** — strategy is accepted by humans but
+executed by agents, so every policy carries Accepted-by/Executed-by
+fields, climbs an enforcement ladder (prose → harness → deterministic
+check), and Loop 2 sweeps for the two failure modes (acceptance
+theater; **shadow policy** — unratified harness rules agents enforce
+at scale). It stands on Rules as Code (NZ Better Rules 2018; OECD
+2020), NIST OSCAL, the AGENTS.md/CLAUDE.md practice, and Larson's
+"implicit strategy" (shadow policy is its agent-era mutation); the
+governing-force claim — a strategy only humans can read no longer
+governs the work — appears to be original (verified 2026-07-23, see
+LINEAGE.md). A fifth contribution (v0.5) is the **Observed Strategy
+Inventory** — Larson's implicit-strategy and "strategy archaeology"
+material compiled into a mandatory audit artifact, with his strategy
+altitude and permissive–prescriptive stance as ordinal row columns
+(verified against the primary text 2026-07-25, see LINEAGE.md) —
+paired with the **Credit Ledger** (the assets side the Debt Ledger
+lacked), the **agent-era estimation discipline**, and the
+**empty-inventory default** (harness engineering, standing kaizen,
+WIP reduction) as the opening bets where no deliberate strategy
+exists. v0.6 is primarily a **field-hardening release** — most of its
+rules were compiled from the first three v0.5 engagements: verify
+cheap load-bearing negatives,
+second-location checks before absence claims, the zero-`[user]`
+downward-bias statement, falsifiers that can fire under the report's
+own predictions, policy-vs-capacity prescriptions for volunteer
+delivery modes, the reader-orientation report opening (evidence meter
+first), and the revision-narration ban. Extended in place
+(2026-07-28) with devices from the Solidus report's publication as a
+designed web page: conditional bet scoring against a named judgment,
+the item-code referencing core, the mechanically-derived evidence
+meter, typed Decision Log entries, impact-ranked unknowns, and the
+quote-the-primary-exchange rule. A further Larson import landed the
+same day, verified against the primary text (/explore/): the
+new **Phase 1 --- Explore** (later phases renumbered 2–6) — solution-space
+coverage (~3 internal + ~3 external precedents with the thinking
+behind them), the judgment quarantine, and the mind-change completion
+test — with his human-wall-clock timebox re-priced for agent
+execution: the user sets the vectors, the machine mines, and suspicion
+attaches to breadth rather than hours. The diagnosis chapter followed
+(2026-07-29, verified against /diagnosis/; Larson anchors it in
+Rumelt's *The Crux*): priors recorded on their own sheet, the
+disagreeing-perspective bar (represented, not agreed), the
+directional-correctness first pass, politics-without-omission,
+blockers-as-diagnosis-rows, and the self-implication check — the
+evidence-web and data-narrative material was already native here.
+v0.6's one structural addition — and its one new import batch — is
+the **WIP Graph** (2026-07-29): openCypher as the runtime-neutral
+serialization, event sourcing's append-only replay, Zettelkasten's
+one-idea-per-node with prose in the note, and the claim→source
+topology of intelligence-analysis link charts (the same tradecraft
+family as the provenance tags). Field-derived from two observed
+failures — a blanket "rev 2, verified" re-verification and raw sweep
+data dying in a temp directory — and hardened the same day by a full
+backfill, a blind rebuild test, and a resume test on the Solidus
+engagement (see LINEAGE.md and [`examples/oss-audit-solidus.graph.cypher`](examples/oss-audit-solidus.graph.cypher),
+that engagement's real graph, sanitized). The
+refinement import followed (2026-08-04, verified against the book's
+Refinement part — /refine/, /strategy-testing/, /systems-modeling/,
+/wardley-mapping/): **Strategy Refinement** as a Phase 4 gate — the
+waterfall-strategy trap, the narrowest-deepest testing slice,
+impact-not-adoption metrics, friction-first refuted-vs-resisted
+attribution, pressure-masks-the-falsifier, the learning-rate gate,
+stance-sets-the-testing-bar (a cheap permissive rollout is itself the
+test of a stricter version), the skipped-testing audit check, and a
+Refinement field on the Decision Template — plus the minimum ordinal
+imports of his other two refinement instruments: stocks-and-flows at
+sketch grade with the weakest-input-tag rule for model outputs, and
+the Wardley **evolution axis** as four buckets wired into
+Build/Buy/Wait/Kill (full maps optional, text-DSL only). His
+sponsor/guide roles and meeting mechanics were left behind as
+human-workshop ergonomics; Wardley doctrine and gameplay stay out, as
+in the book itself. The **Easy Wins fast lane** landed the same day
+(2026-08-04), field-derived: trivial machine-feeding items kept
+competing with difficult decisions for cut slots and reader
+attention, so they got their own register (code **E**, drained before
+the bets are argued) behind a fast/easy/feeds-the-machine gate, with
+an ejection rule back to the bets table when an entry blows its day —
+the two-list move is kanban's expedite/fast-lane class-of-service
+applied to strategy registers. v0.7 (2026-08-06) completes the Larson
+lifecycle import with the **policy layer**, verified against /policy/,
+/operations/, and /readable-strategy/ (2026-07-25 mirrors, inside the
+sweep graph's staleness window): the **Policy register** (PL) —
+standing decision rules typed approvals / allocations / direction /
+guidance, two-way diagnosis coverage with dated deferments,
+applicable + enforced as the criteria (leverage demoted per Larson's
+own retraction), Decision-Log backtesting, and
+competing-bundles-as-diagnosis-gap — with **operations as fields of
+their policies** (mechanism taxonomy led by nudges, the six-criterion
+rubric, cannot-silently-fail inspections, the low-authority
+translation), folding his separate operations chapter the way his own
+readable-strategy refactor does; and the **inverted report** —
+Policies & Operations replaces the Executive Summary as section 02
+with per-policy rationale digests, field-driven by two independent
+readers of a v0.5-era report independently calling it TL;DR `[user]`.
+Two wirings are this framework's, not the book's: a policy is
+engineering credit at the decision layer (uninvoked by review date =
+expensive experiment), and PL acceptance is reserved to the human
+running the skill — an agent-accepted policy is a fabricated mandate.
+Extended in place the same day with the **mandate nuances** from
+/who-does-strategy/: the Phase 0 Mandate & Enforcement block (asked
+of the user at engagement start), mandate-without-consequences is not
+a mandate → the Phase 5 enforcement ceiling on prescriptive rows,
+model-document-share as the zero-authority mechanism, the
+mandate-masking audit signature (failing-yet-enduring strategies),
+and the join-don't-compete check on existing strategy work. A
+**harness-engineering import** followed (2026-08-08, compiled from
+Lopopolo's twelve theses; the playbook it produced is
+[HARNESS-ENGINEERING.md](HARNESS-ENGINEERING.md)): the
+repository-audit delegation with three-bucket routing (already-works
+→ Credit Ledger + inventory rows; easy wins → the fast lane,
+verbatim; requires-effort → bets or Debt Ledger), the
+earliest-durable-owner hierarchy as the enforcement ladder's fine
+rungs with the retire-redundant-validators rule, the expanded
+agent-harness capability entry in the machine catalog, and the
+recurring-corrections sweep in Loop 2 — the agent-era instance of
+kaizen, where the repository itself is the machine being improved.
+
+**Closest sibling --- Will Larson's *Crafting Engineering Strategy*
+(2025):** it adapts Rumelt's diagnosis → guiding policy → coherent actions
+into a five-step engineering method — his enumeration: "explore,
+diagnose, refine (map & model), policy, and operation" — with Wardley
+mapping and systems modeling as first-class tools, taught for a *human*
+to apply (its AI Companion coaches a human to co-pilot with an LLM).
+Verified against the full book text: it contains no compounding or
+flywheel thesis (Larson explicitly demotes his earlier
+"create compounding leverage" criterion), no Kaizen/PDSA/Toyota — the
+compounding extension here grew in that gap.
+This framework shares that intellectual spine but
+differs in *medium*: it is an **operating contract an agent executes**,
+with claim-provenance tagging and anti-LLM-failure forcing functions
+Larson's book does not formalize. His strategy-altitude axes and
+implicit-strategy discipline were imported in v0.5 (Observed Strategy
+Inventory); his explore, diagnose, refine, policy, and operations
+steps have all since been imported in ordinal form (Phases 1, 2, the
+Phase 4 Strategy Refinement gate + Refinement Toolkit, and Phase 5's
+Policy register with operations as policy fields — completing the
+five-step lifecycle). Remaining unimported: the mandate material
+(/who-does-strategy/ remainder) and the case-study traceability
+reading.
+
+**Bottom line:** a lightweight successor to ATAM/CBAM, with a RAID
+discipline that actually prunes, pre-mortem + red-team baked in, and
+intelligence-grade epistemic tagging compiled into an agent contract.
+Known trade-offs, held deliberately: it is un-quantified (fast, but
+weaker for 40-item comparisons or a CFO defense), prose-first (charts
+and maps are derived, ordinal, and mostly optional — no rich modeling
+practice), and single-analyst (self-red-team is weaker than a room of
+people who disagree).
+
+Full component-by-component lineage and the trade-off detail: see
+[LINEAGE.md](LINEAGE.md).
+
+------------------------------------------------------------------------

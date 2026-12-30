@@ -192,7 +192,7 @@ driving it is an agent with a transcript and a checkout.
 ## Extending the language
 
 A new construct is a language change, not a component. It lands only
-with all of: the framework rule it enforces (SKILL.md), a dictionary
+with all of: the framework rule it enforces ([SKILL.md](SKILL.md)), a dictionary
 entry stating what it promises each channel, an emitter, a story,
 renderings in every channel it can appear in, a graph node type with
 the same properties, and a test pinning its semantics. The package's

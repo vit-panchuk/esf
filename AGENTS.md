@@ -21,13 +21,24 @@ read, and which Claude Code also discovers. Claude Code's own manifests live in
 Everything the skill needs lives inside `skills/engineering-strategy-framework/`,
 because a plugin ships that directory and nothing above it:
 
-- `SKILL.md` — the contract. **The source of truth**; everything else serves it.
+- `SKILL.md` — the core of the contract: the rules that always apply, a table saying
+  which file to open before writing what, recipes for common jobs, and a check to
+  run before answering. It loads in full every time the skill runs, so keep it
+  short.
+- `RISKS.md`, `DECISIONS.md`, `PRIOR-ART.md`, `EXPERIMENTS.md`, `EVIDENCE.md`,
+  `CURRENT-STATE.md`, `PRIORITIES.md`, `POLICY.md`, `REPORT.md`, `WIP-GRAPH.md` —
+  the rest of the contract, one file per need. A file is opened because of what
+  the answer is about to contain (a risk, a decision), never because of the type
+  of request. Together with `SKILL.md` they are **the source of truth**;
+  everything else serves them. Every row of the table in `SKILL.md` also states
+  the file's main rule, so the rule survives when the file isn't opened. When a
+  section moves or is renamed, update the tables in `SKILL.md`.
 - `HARNESS-ENGINEERING.md`, `DSL.md`, `LINEAGE.md` — companions, linked from
   `SKILL.md`'s header. Self-contained: a reader who opens one should not need a
   fourth file to act on it.
 - `examples/` — complete worked reports, part of the skill rather than
   documentation about it: a harness mid-engagement opens one to calibrate depth.
-  Every example is cited in `SKILL.md`'s catalogue, and every citation resolves
+  Every example is cited in `REPORT.md`'s catalogue, and every citation resolves
   to a file. Both directions matter: an uncited example is invisible, and a
   citation with no file is a dead link in the one document a reader is most
   likely to follow.
@@ -50,6 +61,12 @@ At the repository root:
 - `agents/openai.yaml` — display metadata for the OpenAI interface.
 - `README.md` — for humans: what this is, one install snippet per harness, and
   the version history.
+- `evals/` — cases for `claude plugin eval`, run with and without the plugin so
+  each result comes with a baseline. Being rebuilt: 13 scenarios and 26
+  loading checks. Run `node --test evals/*.test.mjs` after changing a grader.
+  `evals/README.md` explains how to run and extend it. Run
+  through `evals/run.sh`, which pins the models. Never copy anything from
+  `evals/ANSWER-KEY.md` into a prompt or a grader.
 
 Planning and release gates are kept outside this repository, with the working
 copy of the skill. Nothing here should link to them.
@@ -63,4 +80,4 @@ copy of the skill. Nothing here should link to them.
 - Keep the frontmatter portable. Harness-specific keys (`compatibility`,
   `allowed-tools`) do not belong in a skill meant to run anywhere.
 - An example is added by writing the file **and** its catalogue entry in
-  `SKILL.md`. Neither half counts on its own.
+  `REPORT.md`. Neither half counts on its own.

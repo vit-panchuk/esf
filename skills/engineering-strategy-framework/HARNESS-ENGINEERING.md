@@ -104,8 +104,8 @@ Rank inside each bucket by leverage. **Report and stop** — do not fix
 until asked.
 
 The standing catalog below is a sweep list, and its entries name
-**capabilities, not artefacts**: apply the absence-claim rule from the
-Operating Contract before booking a gap, because the usual artefact
+**capabilities, not artefacts**: apply the absence-claim rule from
+[`EVIDENCE.md`](EVIDENCE.md) before booking a gap, because the usual artefact
 missing from its canonical place is not the capability missing.
 
 -   Pipeline: CI on every push, one-command deploy, deploy previews,

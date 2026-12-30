@@ -107,15 +107,35 @@ The plugin carries one skill, at `skills/engineering-strategy-framework/`:
 
 | File | What it is |
 |---|---|
-| `SKILL.md` | The contract itself, and the source of truth. Everything else serves it. |
-| `HARNESS-ENGINEERING.md` | The repository-side playbook: auditing the machine a team and its agents work in, and routing the findings into the registers. |
-| `DSL.md` | The typed vocabulary the report pipeline compiles a report into — constructs, graph, channels. Implemented by the [`esf-dsl`](https://github.com/vit-panchuk/esf-dsl) package. |
-| `LINEAGE.md` | Prior art, component by component: what to credit, what to borrow more of, and where this framework genuinely departs. |
+| [`SKILL.md`](skills/engineering-strategy-framework/SKILL.md) | The rules that always apply, a guide to which file to open before writing what, and a final check. The only file loaded every time. |
+| [`RISKS.md`](skills/engineering-strategy-framework/RISKS.md) | Finding and ranking risks, and the tactics that answer them. |
+| [`DECISIONS.md`](skills/engineering-strategy-framework/DECISIONS.md) | Checking the problem, the decision template, heuristics and cognitive traps. |
+| [`PRIOR-ART.md`](skills/engineering-strategy-framework/PRIOR-ART.md) | Learning how others solved the same problem. |
+| [`EXPERIMENTS.md`](skills/engineering-strategy-framework/EXPERIMENTS.md) | Testing a bet before committing, and judging whether it worked. |
+| [`EVIDENCE.md`](skills/engineering-strategy-framework/EVIDENCE.md) | What counts as evidence, and how claims go wrong. |
+| [`CURRENT-STATE.md`](skills/engineering-strategy-framework/CURRENT-STATE.md) | Understanding and diagnosing what exists today, with the debt and credit ledgers. |
+| [`PRIORITIES.md`](skills/engineering-strategy-framework/PRIORITIES.md) | Ordering the work, easy wins, bets and the delivery machine. |
+| [`POLICY.md`](skills/engineering-strategy-framework/POLICY.md) | Standing rules, who owns them and how they are enforced. |
+| [`REPORT.md`](skills/engineering-strategy-framework/REPORT.md) | How to write, maintain, chart and publish the full report, and the catalogue of examples. |
+| [`WIP-GRAPH.md`](skills/engineering-strategy-framework/WIP-GRAPH.md) | The working-state graph kept beside a report. |
+| [`HARNESS-ENGINEERING.md`](skills/engineering-strategy-framework/HARNESS-ENGINEERING.md) | The repository-side playbook: auditing the machine a team and its agents work in, and routing the findings into the registers. |
+| [`DSL.md`](skills/engineering-strategy-framework/DSL.md) | The typed vocabulary the report pipeline compiles a report into — constructs, graph, channels. Implemented by the [`esf-dsl`](https://github.com/vit-panchuk/esf-dsl) package. |
+| [`LINEAGE.md`](skills/engineering-strategy-framework/LINEAGE.md) | Prior art, component by component: what to credit, what to borrow more of, and where this framework genuinely departs. |
 | `examples/` | Complete worked reports, carried inside the skill so a harness running it can open one mid-engagement — see below. |
 
 `plugin.json` at the root is the [Agent Plugins 1.0](https://agent-plugins.org)
 manifest that Codex and Copilot CLI read; `.claude-plugin/` holds the Claude
 Code manifests. All three discover the skill from `skills/`.
+
+`evals/` holds a [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals)
+suite that compares Claude's behaviour with the plugin installed against a baseline
+run without it. It is being rebuilt, and has 13 scenarios, each with
+graders; see [evals/README.md](evals/README.md).
+
+**Model size matters for one thing.** When you have already decided and nothing
+confirms the cause of the problem, the skill should write a request for a test
+instead. In our runs Claude Opus 5.6 did this reliably. Claude Sonnet 5.6 often
+wrote the original request and put the doubt beside it.
 
 ## Worked examples
 
@@ -150,6 +170,12 @@ open the copies carried inside the skill.
 
 ## Version history
 
+- **0.8.0** — one file per need: `SKILL.md` keeps the rules that always apply and
+  says which file to open before writing a risk, a decision, a policy and so on.
+  When nothing confirms the cause of a problem, a decision already made becomes a
+  request for the test. Pages are read before they are cited, or labelled when
+  they won't open. The skill also loads for team rules, disputed findings, and
+  budget requests or business cases for big commitments. New evals.
 - **0.7.0** — the policy layer: a Policy register with operations as fields, the
   policies-first report opening in place of an executive summary, the Easy Wins
   fast lane, the Watchlist, and refinement fields on the top bets.

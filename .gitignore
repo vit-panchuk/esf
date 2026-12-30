@@ -2,3 +2,8 @@
 *.zip
 .idea/
 TODO.md
+
+# evals
+evals/results/
+__pycache__/
+.pytest_cache/
